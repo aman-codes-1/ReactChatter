@@ -1,0 +1,434 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Any scalar type"""
+scalar Any
+
+"""AuthTokensObject"""
+type AuthTokens {
+  access_token: String!
+  expires_in: Int!
+  expiry_date: Float!
+  id_token: String!
+  refresh_token: String!
+  scope: String!
+  token_type: String!
+}
+
+"""ChatObject"""
+type Chat {
+  _id: String!
+  createdAt: Date!
+  friends: [ChatFriendMember!]!
+  isActive: Boolean!
+  lastMessage: Message
+  members: [ChatMember!]!
+  type: String!
+  updatedAt: Date!
+}
+
+"""ChatDataObject"""
+type ChatData {
+  chat: Chat!
+  friendIds: [String!]
+}
+
+"""ChatFriendMemberObject"""
+type ChatFriendMember {
+  _id: String!
+}
+
+"""ChatInput"""
+input ChatInput {
+  chatId: String!
+}
+
+"""ChatMemberObject"""
+type ChatMember {
+  _id: String!
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  hasAdded: Boolean!
+  isAdmin: Boolean
+  name: String
+  picture: String
+  provider: String
+  unreadMessagesCount: Int
+}
+
+"""ChatsInput"""
+input ChatsInput {
+  userId: String!
+}
+
+"""ClientObject"""
+type Client {
+  _id: String!
+  lastActive: Date
+  sessionID: String!
+}
+
+"""CreateChatDataObject"""
+type CreateChatData {
+  chat: Chat!
+  isAlreadyCreated: Boolean!
+}
+
+"""CreateChatInput"""
+input CreateChatInput {
+  friendIds: [String!]!
+  friendUserIds: [String!]!
+  type: String!
+  userId: String!
+}
+
+"""CreateMessageInput"""
+input CreateMessageInput {
+  chatId: String!
+  isQueued: Boolean!
+  isSent: Boolean!
+  message: String!
+  queueId: String!
+  queuedTimestamp: Float!
+  sentTimestamp: Float!
+  userId: String!
+}
+
+"""CreateRequestInput"""
+input CreateRequestInput {
+  sendToEmail: String!
+  userId: String!
+}
+
+"""Date custom scalar type"""
+scalar Date
+
+"""DeliveredStatusObject"""
+type DeliveredStatus {
+  isDelivered: Boolean!
+  timestamp: Float!
+}
+
+"""FriendObject"""
+type Friend {
+  _id: String!
+  createdAt: Date!
+  hasChats: Boolean
+  isActive: Boolean!
+  lastMessage: Message
+  members: [FriendMember!]!
+  type: String
+  updatedAt: Date!
+}
+
+"""FriendDataObject"""
+type FriendData {
+  friend: Friend!
+}
+
+"""FriendInput"""
+input FriendInput {
+  friendId: String!
+}
+
+"""FriendMemberObject"""
+type FriendMember {
+  _id: String!
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  hasAdded: Boolean!
+  name: String
+  picture: String
+  provider: String
+  unreadMessagesCount: Int
+}
+
+"""FriendsInput"""
+input FriendsInput {
+  userId: String!
+}
+
+"""MarkNotificationsReadInput"""
+input MarkNotificationsReadInput {
+  userId: String!
+  value: Boolean!
+}
+
+"""MarkReadObject"""
+type MarkRead {
+  acknowledged: Boolean!
+  matchedCount: Float!
+  modifiedCount: Float!
+  upsertedCount: Float!
+  upsertedId: String
+}
+
+"""MarkReadInput"""
+input MarkReadInput {
+  chatId: String!
+  userId: String!
+}
+
+"""MessageObject"""
+type Message {
+  _id: String!
+  chatId: String!
+  isActive: Boolean!
+  message: String!
+  queueId: String!
+  receivers: [Receiver!]!
+  sender: Sender!
+  timestamp: Float!
+}
+
+"""MessageDataObject"""
+type MessageData {
+  message: Message!
+}
+
+"""MessageInput"""
+input MessageInput {
+  messageId: String!
+}
+
+"""MessagesDataObject"""
+type MessagesData {
+  edges: [Message!]!
+  isFetched: Boolean
+  pageInfo: PageInfo!
+  scrollPosition: Int!
+}
+
+"""MessagesInput"""
+input MessagesInput {
+  chatId: String!
+}
+
+type Mutation {
+  createChat(input: CreateChatInput!): CreateChatData!
+  createMessage(input: CreateMessageInput!): Message!
+  createRequest(input: CreateRequestInput!): Request!
+  markAllAsRead(input: MarkReadInput!): MarkRead!
+  shouldNotifyUser(input: MarkNotificationsReadInput!): UserClient!
+  updateRequest(input: UpdateRequestInput!): Request!
+}
+
+"""OnlineStatusObject"""
+type OnlineStatus {
+  isOnline: Boolean!
+  lastSeen: Date!
+}
+
+"""PageInfoObject"""
+type PageInfo {
+  endCursor: String!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type Query {
+  allFriends(after: ID, input: FriendsInput!, limit: Int = 25): [Friend!]!
+  cachedMessages(input: MessagesInput!): MessagesData!
+  chat(input: ChatInput!): Chat!
+  chats(after: ID, input: ChatsInput!, limit: Int = 25): [Chat!]!
+  friend(input: FriendInput!): Friend!
+  friends(after: ID, input: FriendsInput!, limit: Int = 25): [Friend!]!
+  friendsSorted(after: ID, input: FriendsInput!, limit: Int = 25): [Friend!]!
+  message(input: MessageInput!): Message!
+  messages(after: ID, input: MessagesInput!, limit: Int = 25): MessagesData!
+  pendingRequests(after: ID, input: RequestsInput!, limit: Int = 25): RequestsData!
+  sentRequests(after: ID, input: RequestsInput!, limit: Int = 25): RequestsData!
+  user(input: UserInput!): User!
+  userClient(input: UserClientInput!): UserClient!
+  userOnlineStatus(input: UserClientInput!): UserOnlineStatus!
+  userSession(input: UserSessionInput!): UserSession!
+  userSessions(input: UserSessionsInput!): [UserSession!]!
+  userSessionsActive(input: UserSessionsInput!): [UserSession!]!
+  userSessionsInactive(input: UserSessionsInput!): [UserSession!]!
+}
+
+"""QueuedStatusObject"""
+type QueuedStatus {
+  isQueued: Boolean!
+  timestamp: Float!
+}
+
+"""ReadStatusObject"""
+type ReadStatus {
+  isRead: Boolean!
+  timestamp: Float!
+}
+
+"""ReceiverObject"""
+type Receiver {
+  _id: String!
+  deliveredStatus: DeliveredStatus
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  name: String
+  picture: String
+  provider: String
+  readStatus: ReadStatus
+}
+
+"""RequestObject"""
+type Request {
+  _id: String!
+  createdAt: Date!
+  members: [RequestMember!]!
+  status: String!
+  updatedAt: Date!
+}
+
+"""RequestDataObject"""
+type RequestData {
+  request: Request!
+}
+
+"""RequestMemberObject"""
+type RequestMember {
+  _id: String!
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  hasSent: Boolean!
+  name: String
+  picture: String
+  provider: String
+}
+
+"""RequestsDataObject"""
+type RequestsData {
+  data: [Request!]!
+  totalCount: Float!
+}
+
+"""RequestsInput"""
+input RequestsInput {
+  userId: String!
+}
+
+"""RetryStatusObject"""
+type RetryStatus {
+  isRetry: Boolean!
+  timestamp: Float!
+}
+
+"""SenderObject"""
+type Sender {
+  _id: String!
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  name: String
+  picture: String
+  provider: String
+  queuedStatus: QueuedStatus!
+  retryStatus: RetryStatus
+  sentStatus: SentStatus!
+}
+
+"""SentStatusObject"""
+type SentStatus {
+  isSent: Boolean!
+  timestamp: Float!
+}
+
+type Subscription {
+  OnChatAdded: ChatData!
+  OnChatUpdated: ChatData!
+  OnFriendAdded: FriendData!
+  OnMessageAdded: MessageData!
+  OnMessageUpdated: MessageData!
+  OnRequestAdded: RequestData!
+  OnRequestUpdated: RequestData!
+  OnSessionUpdated(input: UserSessionInput!): UserSessionData!
+  OnUserClientUpdated: UserClientData!
+  OnUserOnlineStatus: UserOnlineStatus!
+}
+
+"""UpdateRequestInput"""
+input UpdateRequestInput {
+  requestId: String!
+  status: String!
+  userId: String!
+}
+
+"""UserObject"""
+type User {
+  _id: String!
+  email: String
+  email_verified: String
+  family_name: String
+  given_name: String
+  name: String
+  picture: String
+  provider: String
+}
+
+"""UserClientObject"""
+type UserClient {
+  _id: String!
+  clients: [Client!]
+  hasNotifications: Boolean
+  lastActive: Date
+  userId: String!
+}
+
+"""UserClientDataObject"""
+type UserClientData {
+  userClient: UserClient!
+}
+
+"""UserClientInput"""
+input UserClientInput {
+  userId: String!
+}
+
+"""UserInput"""
+input UserInput {
+  userId: String!
+}
+
+"""UserOnlineStatusObject"""
+type UserOnlineStatus {
+  onlineStatus: OnlineStatus!
+  userId: String!
+}
+
+"""UserSessionObject"""
+type UserSession {
+  _id: String!
+  authTokens: AuthTokens
+  clients: [Client!]
+  deviceDetails: Any
+  expires: Date
+  lastActive: Date
+  lastModified: Date
+  provider: String
+  userId: String!
+}
+
+"""UserSessionDataObject"""
+type UserSessionData {
+  session: UserSession!
+}
+
+"""UserSessionInput"""
+input UserSessionInput {
+  sessionID: String!
+}
+
+"""UserSessionsInput"""
+input UserSessionsInput {
+  userId: String!
+}

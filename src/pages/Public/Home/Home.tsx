@@ -60,7 +60,7 @@ const Home = ({ loadingHome }: any) => {
 
   const handleLogin = async () => {
     try {
-      const serverUri = `${process.env.REACT_APP_PROXY_URI}`;
+      const serverUri = `${process.env.REACT_APP_SERVER_URI}`;
       const url = `${serverUri}/api/auth/google/login/${encodeURIComponent(fromPath)}`;
       window.open(url, '_self');
     } catch (err) {

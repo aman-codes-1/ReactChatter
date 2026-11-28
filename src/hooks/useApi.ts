@@ -10,7 +10,7 @@ export const useApi = () => {
   const { socket } = useSocket();
   const { auth, setAuth } = useAuth();
 
-  const serverUri = `${process.env.REACT_APP_PROXY_URI}`;
+  const serverUri = `${process.env.REACT_APP_SERVER_URI}`;
 
   const logout = (includeFromState?: boolean) => {
     if (socket) {

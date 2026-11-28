@@ -47,9 +47,9 @@ export const WebSocketProvider = ({ children }: any) => {
       return;
     }
 
-    const serverUri = `${process.env.REACT_APP_PROXY_URI}`;
+    const serverUri = `${process.env.REACT_APP_SERVER_URI}`;
     if (!serverUri) {
-      console.error('Missing REACT_APP_PROXY_URI environment variable');
+      console.error('Missing REACT_APP_SERVER_URI environment variable');
       return;
     }
 

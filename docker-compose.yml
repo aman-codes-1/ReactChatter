@@ -1,0 +1,56 @@
+name: reactchatter
+
+services:  
+  redis:
+    image: redis:latest
+    container_name: redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: unless-stopped
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - app-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    env_file:
+      - ./server/.env.production.local
+    container_name: reactchatter-server
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    networks:
+      - app-network
+
+  client:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    env_file:
+      - ./.env.production.local
+    container_name: reactchatter
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+volumes:
+  redis-data:
+  mongodb-data:
+
+networks:
+  app-network:
+    external: true
